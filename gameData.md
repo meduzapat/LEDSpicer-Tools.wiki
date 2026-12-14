@@ -7,11 +7,14 @@ On **gameData**:
 
 | Field | Use |
 |---|---|
-| Source | A MAME version's own game list, or a saved `mame -listxml` file for MAME builds that cannot list |
-| catver.ini | From [progettosnaps](https://www.progettosnaps.net/catver/), for the same MAME release; it tells arcade games from the rest |
+| MAME version | The version whose game list is used |
 | Output file | Where gameData.xml goes; its report goes next to it as `gameData-report.tsv` |
 
-Generate runs as a normal run (see [[Runs]]). catver.ini and the output path are remembered.
+The generator also needs catver.ini from [progettosnaps](https://www.progettosnaps.net/catver/), for the same
+MAME release: it tells arcade games from the rest. Put it in a folder of that version's `categorypath`
+(`folders` inside the MAME directory by default); the **MAME versions** check shows whether it is found.
+
+Generate runs as a normal run (see [[Runs]]). The output path is remembered.
 
 A catver.ini for another MAME release gives a warning: sets it does not know are left out. If a self-check
 finds a line LEDSpicer would reject, no file is written and the run log says why.

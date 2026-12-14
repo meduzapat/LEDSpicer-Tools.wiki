@@ -15,7 +15,7 @@ Keep the same one for every MAME version: the profiler uses each version's verif
 
 | Path | Content |
 |---|---|
-| `settings.ini` | Listen address and port, runs kept, MAME versions, catver and output paths |
+| `settings.ini` | Listen address and port, runs kept, MAME versions and output paths |
 | `results/mame_<version>/` | Profiler results, logs and credits.dat per MAME version |
 | `cache/` | MAME's game list per version, built on the first run (slow once) |
 | `nvram-defaults/`, `cfg-defaults/` | First-boot setups (see [[Seeds]]) |
