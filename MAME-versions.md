@@ -8,13 +8,14 @@ The directory holds the `mame` binary and its `mame.ini`. A MAME build directory
 - ROM, BIOS and CHD paths in `mame.ini` (`rompath`) can be absolute, for example on a NAS; relative ones are
   inside the directory.
 - A missing `mame.ini` is created with `mame -createconfig`; edit its `rompath` afterwards.
-- MAME's own support files go where `mame.ini` says, like ROMs: catver.ini in a `categorypath` folder.
+- MAME's own support files go where MAME looks for them, like ROMs. Copy catver.ini into `folders/` in the
+  MAME directory: MAME's default `categorypath`, set in `ui.ini`. Next to `mame.ini` it is not found.
 - Every tool runs MAME from this directory, so it uses this `mame.ini` and nothing else.
 
 ## Adding a version
 
 Browse to the directory and press Add. The interface reads the version from the binary (0.264 becomes
-`mame_0264`) and creates missing ROM and plugin folders inside the directory. Two directories with the same
+`mame_0264`) and creates missing ROM, plugin and `folders/` (catver.ini) folders inside the directory. Two directories with the same
 version cannot both be added.
 
 ## The check
@@ -28,7 +29,7 @@ Each version shows a check:
 | plugins | The plugins folder exists |
 | coinop plugin | The MAME Coin-Op plugin is installed |
 | credits.dat | The plugin's data file; "target missing" until it is published |
-| catver.ini | Found in a `categorypath` folder; [[gameData]] needs it |
+| catver.ini | Found; when missing, the exact path to copy it to. [[gameData]] needs it |
 
 ## The plugin, per version
 
