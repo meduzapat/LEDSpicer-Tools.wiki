@@ -2,8 +2,9 @@ Profiler, gameData and Publish work runs in the background as a run. One run at 
 
 ## Following a run
 
-The run page shows the progress per MAME version (sets done, counts by result, the last set) and the log,
-updated every 2 seconds. Closing the browser or stopping the interface does not stop the run; open the page
+The run page shows the progress per MAME version (sets done, elapsed time, time per set, time left and the
+expected end, counts by result, the last set) and the last 20 lines of the log, updated every 2 seconds.
+**Full log** opens the whole log in a new tab. Time per set is wall time with all jobs together. Closing the browser or stopping the interface does not stop the run; open the page
 again to see where it is.
 
 ## Buttons
