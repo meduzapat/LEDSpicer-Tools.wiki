@@ -18,7 +18,8 @@ Keep the same one for every MAME version: the profiler uses each version's verif
 | `settings.ini` | Listen address and port, runs kept, MAME versions and output paths |
 | `results/mame_<version>/` | Profiler results, logs and credits.dat per MAME version |
 | `cache/` | MAME's game list per version, built on the first run (slow once) |
-| `nvram-defaults/`, `cfg-defaults/` | First-boot setups (see [[Seeds]]) |
+| `seeds/` | First-boot setups: `nvram/<set>/`, `cfg/<set>.cfg`, the review and the open sessions (see [[Seeding]]) |
+| `config/` | Your own `ignore.txt`, `overrides.txt` and `tuning.txt` lines, read after the tools' own |
 | `lists/` | [[Set lists]] |
 | `runs/` | The run in progress and the latest ended ones (see [[Runs]]) |
 | `output/` | gameData.xml and the published credits-<version>.dat files |
