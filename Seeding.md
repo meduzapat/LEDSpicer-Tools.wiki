@@ -20,6 +20,10 @@ shows what MAME wrote and MAME's own messages (a missing ROM shows here).
 | Skip | Nothing is recorded: the set shows up again next time |
 | Ignore | Adds `<set> <cause>` to your `config/ignore.txt` (broken, seeding_fails, not_working): the profiler skips the set |
 
+One set seeds at a time. While its MAME is open, and until it gets an outcome (or Skip), the Seeds page shows
+only that set: the queue, Open, Re-seed and Delete wait. Leaving the page is fine: MAME keeps running, and the
+Dashboard links back to the set. Profile now and profiler runs are not blocked.
+
 Seed not needed and Ignore take an optional note. Outcomes go to `seeds/review.tsv` (set, version, outcome, note,
 date); a set with an outcome leaves every queue.
 
