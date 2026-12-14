@@ -9,12 +9,14 @@ On **Seeds**, pick a MAME version and a queue: that version's `found:needs_setup
 The page shows the first set without an outcome.
 
 **Open in MAME** starts the game in a window on the computer running the interface, recording into an empty
-scratch folder (`seeds/scratch/<set>/`). Set the game up, leave it with no coins, and quit MAME. The page then
-shows what MAME wrote and MAME's own messages (a missing ROM shows here).
+scratch folder (`seeds/scratch/<set>/`). Set the game up, press **Shift+F3** (hard reset, like a power cycle):
+it should not ask for setup again when the game starts. Insert no coins, and quit MAME with **Esc**. The page
+then shows what MAME wrote and MAME's own messages (a missing ROM shows here).
 
 | Outcome | Effect |
 |---|---|
 | Good | The NVRAM becomes the set's seed, replacing an older one. Tick **Keep CFG** when DIP switches or jumpers changed (G-NET: JP1 off after the flash). |
+| Test | Plays the recording in a throwaway copy, deleted when MAME quits, to check the setup holds; the recording stays as it is |
 | Rerun | Empties the scratch folder and opens the game again |
 | Seed not needed | The set leaves the queue |
 | Skip | Nothing is recorded: the set shows up again next time |
