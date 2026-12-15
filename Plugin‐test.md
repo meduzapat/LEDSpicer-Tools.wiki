@@ -1,5 +1,3 @@
-# Plugin test
-
 Plays a set in a MAME window with the coinop plugin and checks what the plugin reports.
 
 1. Pick the MAME version and the set, then press **Check**. Or use **Test plugin** on a set's result page.
