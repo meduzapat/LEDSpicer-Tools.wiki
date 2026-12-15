@@ -18,8 +18,22 @@ touched. Only the rompath is read from the version's `mame.ini`.
 ## Running it
 
 On **Profiler**, tick one or more [[MAME versions]] (they run one after another), pick a [set list](Set-lists)
-or type sets, and press Start. With neither, every set with coins is profiled: about 9,000 sets per version,
+or type sets, and press Start. Hover any option to see what it does. With neither, every set with coins is profiled: about 9,000 sets per version,
 which takes a night.
+
+### Presets
+
+The buttons at the top fill the options for the common runs; check the form, then press Start.
+
+| Preset | Ticks | When |
+|---|---|---|
+| Profile new sets | Only sets found in the rompath | First run on a version, or after adding ROMs |
+| Profile all again | Run sets that already have a result | After an update of the tools |
+| Verify results | Verify successes not verified yet | After a run, before you publish |
+| Retry failed sets | Run sets whose result is an error | After timeouts or crashes |
+| Profile a list again | Run sets that already have a result, then picks the list | Rerun lists, freshly seeded sets |
+
+### Options
 
 | Option | Use |
 |---|---|
@@ -27,8 +41,7 @@ which takes a night.
 | Run sets that already have a result | Profile again (after an update of the tools) |
 | Run sets whose result is an error | Retry errors, e.g. after adding ROMs or CHDs |
 | Verify successes not verified yet | A second, independent run confirms each success; only verified results are published |
-| Write credits.dat only, run nothing | The data file step (Publish does it for you) |
-| Jobs | Sets run in parallel. Some sets take 3 GB of memory: keep it around 8 on a 32 GB machine |
+| Jobs | Sets run in parallel; the default comes from Settings. Some sets take 3 GB of memory: keep it around 8 on a 32 GB machine |
 | Timeout, s / Emulated seconds | Limits per set, wall clock and emulated time |
 | Lowest driver status | `imperfect` by default; `preliminary` also runs games MAME marks as not working |
 | Extra MAME arguments | Passed to MAME as they are |
@@ -41,8 +54,9 @@ A run can be stopped at any time ([[Runs]]); starting the same run again continu
 2. Run again with **Verify successes not verified yet**.
 3. Check [[Profiler results]], [[Publish]].
 
-When you profile several MAME versions, verify one before running the next: the next version starts from the
-verified locations of the others and mostly confirms them instead of searching, which is much faster.
+When you profile several MAME versions, finish one before running the next: the next version starts from the
+locations the others found (except the ones a verify rejected) and mostly confirms them instead of searching,
+which is much faster.
 
 ## What is not profiled
 
@@ -50,7 +64,7 @@ Sets that are not worth it are skipped with a reason: fruit, gambling, medal, me
 machines, sets with no coin input, BIOS and device entries, games MAME marks as preliminary (unless asked),
 and a list of broken or uncommon games. They show as `skipped:<reason>` in the run summary.
 
-Games that need a setup on their first boot (calibration, a flash update, settings) need a [seed](Seeds).
+Games that need a setup on their first boot (calibration, a flash update, settings) need a seed: see [[Seeding]].
 
 ## From the command line
 

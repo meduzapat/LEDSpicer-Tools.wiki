@@ -6,7 +6,7 @@ from the version's `mame.ini`. Your saves, settings and high scores are never to
 ## How long does a run take?
 
 A set takes from a few seconds to a few minutes of real time. A full version (about 9,000 sets) takes a night
-with 8 jobs. The next version is much faster once the first is verified, because it starts from the known
+with 8 jobs. The next version is much faster once the first is done, because it starts from the known
 locations.
 
 ## The run used all my memory
@@ -25,7 +25,7 @@ reset). Most results are stable; the ones that change are reported for research.
 
 ## A game needs a setup on first boot
 
-Make a [seed](Seeds).
+Make a seed on the **Seeds** page: see [[Seeding]].
 
 ## How can it find the credits of every game?
 

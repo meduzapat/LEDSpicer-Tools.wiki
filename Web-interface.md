@@ -5,8 +5,11 @@ PHP serves it.
 
     php ~/LEDSpicer-Tools/ui/serve.php --work ~/ledspicer-work
 
-Open http://127.0.0.1:16164/ on the same computer. The terminal shows the server's log; Ctrl+C stops the
-interface. Runs it started keep going without it, and closing the browser never stops them.
+Open http://127.0.0.1:16164/ on the same computer. Ctrl+C stops the interface. Runs it started keep going
+without it, and closing the browser never stops them.
+
+The terminal stays quiet: it shows only the start line and errors, one line each (`[500] GET /page: message`).
+Times on every page are in the computer's time zone (`TZ` if set, else the system's).
 
 ## The working directory
 
@@ -15,12 +18,13 @@ Keep the same one for every MAME version: the profiler uses each version's verif
 
 | Path | Content |
 |---|---|
-| `settings.ini` | Listen address and port, runs kept, MAME versions and output paths |
+| `settings.ini` | Listen address and port, runs kept, profiler jobs, MAME versions and output paths |
 | `results/mame_<version>/` | Profiler results, logs and credits.dat per MAME version |
 | `cache/` | MAME's game list per version, built on the first run (slow once) |
 | `seeds/` | First-boot setups: `nvram/<set>/`, `cfg/<set>.cfg`, the review and the open sessions (see [[Seeding]]) |
 | `config/` | Your own `ignore.txt`, `overrides.txt` and `tuning.txt` lines, read after the tools' own |
 | `lists/` | [[Set lists]] |
+| `tests/` | [[Plugin test]] results, `<version>.tsv`, and the test in progress |
 | `runs/` | The run in progress and the latest ended ones (see [[Runs]]) |
 | `output/` | gameData.xml and the published credits-<version>.dat files |
 
@@ -34,15 +38,24 @@ Keep the same one for every MAME version: the profiler uses each version's verif
 | Results | [[Profiler results]] per version and set |
 | Compare | Two versions' results side by side |
 | Set lists | [[Set lists]] |
+| Seeds | [[Seeding]]: first-boot setups by hand, and the seed list |
+| Plugin test | [[Plugin test]]: a set in MAME with the coinop plugin, checked against what it reports |
 | gameData | [[gameData]] |
 | Publish | [[Publish]] credits.dat per version |
 | MAME versions | [[MAME versions]] |
-| Settings | Address, port, runs kept |
+| Settings | Address, port, runs kept, profiler jobs |
 
 ## Settings
 
 - **Listen address and port**: 127.0.0.1:16164 by default; applied on the next start.
 - **Runs kept**: ended runs kept in the history, 10 by default; older ones are deleted.
+- **Profiler jobs**: MAME processes per profiler run, filled into the Profiler form and used by Profile now.
+  Empty uses one per CPU core; lower it if big sets run out of memory (8 is safe on 32 GB).
 
-The interface can start programs on this computer and has no login: keep the address 127.0.0.1 unless
-the network is trusted.
+Every field and button explains itself on hover.
+
+## Security
+
+The interface can start programs on this computer and has no login: keep the address 127.0.0.1 unless the
+network is trusted. It only answers requests addressed to an IP address, `localhost` or the configured
+address, and only accepts forms sent from its own pages, so other web sites open in your browser can't use it.

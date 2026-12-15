@@ -11,8 +11,8 @@ list** turns the filtered sets into a [set list](Set-lists), for example to retr
 | `success:partial` | The time limit ended the run; the players proven before it are kept | Usually fine; a rerun may find more players |
 | `found:no_spend` | Counter found, but no input spent a credit: coins buy time or health, the coin starts the game, or the start was missed | Usually not a bug |
 | `found:no_start` | Counter found, but the presses only changed bytes that follow the inputs | Profile again later; report it if it stays |
-| `found:no_reaction` | Nothing changed with the coins | Usually a game that needs a [seed](Seeds) |
-| `found:needs_setup` | Still deaf after a power cycle: a first-boot setup is needed, or the game does not work | Make a [seed](Seeds) |
+| `found:no_reaction` | Nothing changed with the coins | Usually a game that needs a [seed](Seeding) |
+| `found:needs_setup` | Still deaf after a power cycle: a first-boot setup is needed, or the game does not work | Make a [seed](Seeding) |
 | `found:implausible` | A coin slot added more credits than a coin can | Not usable |
 | `found:freeplay_only`, `found:no_coin_field` | Nothing to profile | — |
 | `error:timeout` | A time limit ended the run before anything was proven | Retry errors, or more emulated seconds |

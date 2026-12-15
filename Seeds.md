@@ -5,7 +5,10 @@ ends as `found:needs_setup` (or `no_reaction`).
 A **seed** is that game's NVRAM saved right after the setup, done once by hand. Every run of the set starts
 from a copy of it.
 
-## Making a seed
+## Making a seed by hand
+
+The **Seeds** page does all of this for you, without touching MAME's own folders: see [[Seeding]].
+By hand:
 
 1. Empty MAME's NVRAM folder for the set (move it away if you want to keep it).
 2. Start the game in that MAME version, normally, with a window.
@@ -13,11 +16,11 @@ from a copy of it.
 4. Wait until the attract mode runs, then exit MAME.
 5. Copy the set's NVRAM folder into the working directory:
 
-       cp -r ~/mame0289/nvram/<set> ~/ledspicer-work/nvram-defaults/<set>
+       cp -r ~/mame0289/nvram/<set> ~/ledspicer-work/seeds/nvram/<set>
 
 6. If the setup also changed DIP switches or jumpers in MAME's menu, copy the set's CFG too:
 
-       cp ~/mame0289/cfg/<set>.cfg ~/ledspicer-work/cfg-defaults/<set>.cfg
+       cp ~/mame0289/cfg/<set>.cfg ~/ledspicer-work/seeds/cfg/<set>.cfg
 
 7. Profile the set again with **Run sets that already have a result**.
 
