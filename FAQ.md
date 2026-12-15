@@ -1,3 +1,7 @@
+## Set, ROM or title?
+
+A **set** is MAME's short name for one game entry (`sf2ce`); the **ROMs** are its chip dumps (the files in `sf2ce.zip`); the **title** is the name people know (Street Fighter II': Champion Edition). The tools say set everywhere, since that is the name MAME and the tools use; searches show the title next to it.
+
 ## Does the profiler change my MAME setup?
 
 No. Each set runs on its own temporary NVRAM and CFG directories with no plugins; only the rompath is read
