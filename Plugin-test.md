@@ -1,7 +1,7 @@
 Plays a set in a MAME window with the coinop plugin and checks what the plugin reports.
 
-1. Pick the MAME version and the set, then press **Check**. Or use **Test plugin** on a set's result page.
-2. Fix anything the check lists: no plugin folder, no credits.dat, or the set missing from it. Publish fixes the last two. A dat that differs from the results is only a warning.
+1. Pick the MAME version. Anything missing shows right away: no plugin folder, or no credits.dat (Publish writes it). A dat that differs from the results is only a warning.
+2. Search the set by its MAME set name or its title (`avsp` or `Alien vs`): only sets in the plugin's credits.dat are offered. Or use **Test plugin** on a set's result page.
 3. Press **Launch**. MAME plays from a fresh copy of the set's seed, so your own NVRAM is never touched.
 4. Insert coins and start players. The left side shows the plugin's header, the credits, coins and starts per player, and its last lines. Checklist rows tick when their fact arrives.
 5. Mark the other rows pass, fail or n/a, and note anything odd under **Issues to investigate**.
