@@ -51,11 +51,17 @@ Keep the same one for every MAME version: the profiler uses each version's verif
 - **Runs kept**: ended runs kept in the history, 10 by default; older ones are deleted.
 - **Profiler jobs**: MAME processes per profiler run, filled into the Profiler form and used by Profile now.
   Empty uses one per CPU core; lower it if big sets run out of memory (8 is safe on 32 GB).
+- **Username / Password**: see Security
 
 Every field and button explains itself on hover.
 
 ## Security
 
-The interface can start programs on this computer and has no login: keep the address 127.0.0.1 unless the
-network is trusted. It only answers requests addressed to an IP address, `localhost` or the configured
-address, and only accepts forms sent from its own pages, so other web sites open in your browser can't use it.
+The interface can start programs on this computer. It only answers requests addressed to an IP address,
+`localhost` or the configured address, and only accepts forms sent from its own pages, so other web sites
+open in your browser can't use it.
+
+By default it listens on 127.0.0.1, so only this computer can reach it. With another listen address,
+Settings shows **Username** and **Password**: with both set, other computers must log in; this computer
+never asks. Leave the password empty to keep the saved one; clear the username to turn the login off.
+The login is not encrypted: on an untrusted network keep the address at 127.0.0.1 or use a firewall.
