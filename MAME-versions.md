@@ -47,3 +47,7 @@ every version share one credits.dat.
 
 Add each version's directory. The [[Profiler]] can run several versions one after another, and results are
 kept per version. Removing a version keeps its results in the working directory.
+
+## Support files
+
+catver.ini (required for gameData) and nplayers.ini (optional, gives each game its play mode) live in MAME's category folder. Pick the file, give a URL or a local file, and press Fetch. A download that isn't that file is refused and the current one stays.
