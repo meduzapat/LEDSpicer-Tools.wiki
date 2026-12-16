@@ -14,11 +14,11 @@ Times on every page are in the computer's time zone (`TZ` if set, else the syste
 ## The working directory
 
 `--work` names the directory for everything the tools and the interface write; it is created when missing.
-Keep the same one for every MAME version: the profiler uses each version's verified results to speed up the next.
+Keep the same one when you move to a new MAME: the old version's results can then serve as hints.
 
 | Path | Content |
 |---|---|
-| `settings.ini` | Listen address and port, runs kept, profiler jobs, MAME versions and output paths |
+| `settings.ini` | Listen address and port, login, runs kept, profiler jobs, the MAME directory and output paths |
 | `results/mame_<version>/` | Profiler results, logs and credits.dat per MAME version |
 | `cache/` | MAME's game list per version, built on the first run (slow once) |
 | `seeds/` | First-boot setups: `nvram/<set>/`, `cfg/<set>.cfg`, the review and the open sessions (see [[Seeding]]) |
@@ -32,18 +32,14 @@ Keep the same one for every MAME version: the profiler uses each version's verif
 
 | Page | Use |
 |---|---|
-| Dashboard | What is running, what ended since the last visit, results per version |
+| Dashboard | What is running, what ended since the last visit, the results and the run history ([[Runs]]) |
 | Profiler | Start the [[Profiler]] |
-| Runs | [[Runs]] in progress and history |
-| Results | [[Profiler results]] per version and set |
-| Compare | Two versions' results side by side |
+| Results | [[Profiler results]] per set |
 | Set lists | [[Set lists]] |
 | Seeds | [[Seeding]]: first-boot setups by hand, and the seed list |
 | Plugin test | [[Plugin test]]: a set in MAME with the coinop plugin, checked against what it reports |
-| gameData | [[gameData]] |
-| Publish | [[Publish]] credits.dat per version |
-| MAME versions | [[MAME versions]] |
-| Settings | Address, port, runs kept, profiler jobs |
+| Publish | [[Publish]] gameData and credits.dat together |
+| Settings | The MAME directory and its support files ([[MAME versions]]), address, port, login, runs kept, profiler jobs |
 
 ## Settings
 

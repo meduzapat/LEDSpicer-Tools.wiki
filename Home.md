@@ -6,10 +6,10 @@ interface or from the command line.
 
 ## Web interface
 
-Runs every tool from a browser on the same computer: MAME versions, runs, results, lists, publishing.
+Runs every tool from a browser on the same computer: profiling, results, lists, seeds, plugin tests, publishing.
 
 - [[Web interface]]: starting it, the working directory, settings.
-- [[MAME versions]]: one directory per MAME version, the plugin per version.
+- [[MAME versions]]: the MAME directory, the plugin, moving to a new MAME.
 - [[Runs]]: follow, stop, rerun and pack a run.
 - [[Set lists]]: families, statuses and custom lists.
 - [[Seeding]]: first-boot setups by hand, the seed list.
@@ -20,8 +20,8 @@ Runs every tool from a browser on the same computer: MAME versions, runs, result
 Finds how each game handles coins, credits and starts by running MAME headless, and writes the
 credits.dat the [MAME Coin-Op plugin](https://github.com/meduzapat/LEDSpicer-MAME-CoinOp) reads.
 
-- [[Profiler]]: running it, options, several MAME versions.
-- [[Profiler results]]: what each result means, comparing versions.
+- [[Profiler]]: running it, options, hints from another MAME version.
+- [[Profiler results]]: what each result means.
 - [[Seeds]]: how the profiler uses seeds, making one by hand, known cases.
 - [[Publish]]: writing and installing credits.dat.
 

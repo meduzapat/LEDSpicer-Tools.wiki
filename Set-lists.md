@@ -6,11 +6,10 @@ by every MAME version.
 On **Set lists**:
 
 - **Sets**: paste set names, one per line or separated by commas.
-- **Family**: every set whose name, parent, driver source file or BIOS matches, in one version's game list.
+- **Family**: every set whose name, parent, driver source file or BIOS matches, in MAME's game list.
   For example `sf2` (Street Fighter II and its clones), `capcom/cps1.cpp` (every CPS-1 game), `neogeo`.
 
-The **Results** and **Compare** pages save what their filters show as a list, for example every
-`found:needs_setup` set of 0.289, or every set that works on 0.264 and not on 0.289.
+The **Results** page saves what its filters show as a list, for example every `found:needs_setup` set.
 
 ## Using a list
 

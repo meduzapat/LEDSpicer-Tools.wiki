@@ -17,8 +17,7 @@ touched. Only the rompath is read from the version's `mame.ini`.
 
 ## Running it
 
-On **Profiler**, tick one or more [[MAME versions]] (they run one after another), pick a [set list](Set-lists)
-or type sets, and press Start. Hover any option to see what it does. With neither, every set with coins is profiled: about 9,000 sets per version,
+On **Profiler**, pick a [set list](Set-lists) or type sets, and press Start. It runs on the MAME in Settings. Hover any option to see what it does. With neither, every set with coins is profiled: about 9,000 sets,
 which takes a night.
 
 ### Presets
@@ -27,7 +26,7 @@ The buttons at the top fill the options for the common runs; check the form, the
 
 | Preset | Ticks | When |
 |---|---|---|
-| Profile new sets | Only sets found in the rompath | First run on a version, or after adding ROMs |
+| Profile new sets | Only sets found in the rompath | First run on a MAME version (pick Hints from), or after adding ROMs |
 | Profile all again | Run sets that already have a result | After an update of the tools |
 | Verify results | Verify successes not verified yet | After a run, before you publish |
 | Retry failed sets | Run sets whose result is an error | After timeouts or crashes |
@@ -44,6 +43,7 @@ The buttons at the top fill the options for the common runs; check the form, the
 | Jobs | Sets run in parallel; the default comes from Settings. Some sets take 3 GB of memory: keep it around 8 on a 32 GB machine |
 | Timeout, s / Emulated seconds | Limits per set, wall clock and emulated time |
 | Lowest driver status | `imperfect` by default; `preliminary` also runs games MAME marks as not working |
+| Hints from | Another MAME version's results: their locations are tried after the set's own, so a first run on a new version is much faster. Shown when other results exist |
 | Extra MAME arguments | Passed to MAME as they are |
 
 A run can be stopped at any time ([[Runs]]); starting the same run again continues where it stopped.
@@ -54,9 +54,8 @@ A run can be stopped at any time ([[Runs]]); starting the same run again continu
 2. Run again with **Verify successes not verified yet**.
 3. Check [[Profiler results]], [[Publish]].
 
-When you profile several MAME versions, finish one before running the next: the next version starts from the
-locations the others found (except the ones a verify rejected) and mostly confirms them instead of searching,
-which is much faster.
+On a new MAME version, the first run with **Hints from** the old version's results mostly confirms known
+locations instead of searching (see [[MAME versions]]).
 
 ## What is not profiled
 
@@ -68,7 +67,7 @@ Games that need a setup on their first boot (calibration, a flash update, settin
 
 ## From the command line
 
-The interface only builds this command; it runs the same way from a terminal, from the MAME version's
+The interface only builds this command; it runs the same way from a terminal, from the MAME
 directory:
 
     cd ~/mame0289

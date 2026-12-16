@@ -1,4 +1,5 @@
-Each MAME version the tools use is one directory, added on the **MAME versions** page.
+The tools work with one MAME at a time: its directory is set in **Settings**. Results, logs and dats are kept
+per MAME version in the working directory, so changing to a new MAME loses nothing.
 
 ## Layout
 
@@ -13,15 +14,14 @@ The directory holds the `mame` binary and its `mame.ini`. A MAME build directory
   not found. Fetch them below.
 - Every tool runs MAME from this directory, so it uses this `mame.ini` and nothing else.
 
-## Adding a version
+## Setting it
 
-Browse to the directory and press Add. The interface reads the version from the binary (0.264 becomes
-`mame_0264`) and creates missing ROM, plugin and `folders/` (catver.ini) folders inside the directory. Two directories with the same
-version cannot both be added.
+In **Settings**, Browse to the directory and press Save. The interface reads the version from the binary (0.264
+becomes `mame_0264`) and creates missing ROM, plugin and `folders/` folders inside the directory.
 
 ## The check
 
-Each version shows a check:
+Below the settings:
 
 | Line | Meaning |
 |---|---|
@@ -36,22 +36,25 @@ Each version shows a check:
 ## Support files
 
 Below the check, pick catver.ini or nplayers.ini, give a URL or a file on this computer, and press **Fetch**.
-The file goes into the version's category folder. A download that is not that file (an error page, another
-file) is refused and the current one stays.
+The file goes into MAME's category folder. A download that is not that file (an error page, another file) is
+refused and the current one stays.
 
-## The plugin, per version
+## The plugin
 
-The plugin reads `credits.dat` from its own folder, so each version needs its own `coinop` folder, with the
-plugin's files linked from one checkout and `credits.dat` linked to that version's published file:
+The plugin reads `credits.dat` from its own folder: link the plugin's files from one checkout and `credits.dat`
+to the published file:
 
     mkdir ~/mame0289/plugins/coinop && cd ~/mame0289/plugins/coinop
     ln -s ~/LEDSpicer-MAME-CoinOp/{init.lua,plugin.json,coinop} .
     ln -s ~/ledspicer-work/output/credits-0289.dat credits.dat
 
-A `git pull` in the plugin checkout then updates every version. Linking the whole checkout instead would make
-every version share one credits.dat.
+A `git pull` in the plugin checkout updates it.
 
-## Several versions
+## Moving to a new MAME
 
-Add each version's directory. The [[Profiler]] can run several versions one after another, and results are
-kept per version. Removing a version keeps its results in the working directory.
+1. Set the new directory in **Settings**, fetch its support files and link the plugin as above.
+2. On **Profiler**, use **Profile new sets** and pick the old version's results in **Hints from**: the profiler
+   tries the locations the old version found first, which makes the first run much faster.
+3. Verify, check [[Profiler results]] and [[Publish]].
+
+The old MAME does not need to stay installed: only its results are read, and they are optional.

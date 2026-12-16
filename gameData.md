@@ -3,20 +3,14 @@ game in MAME. The file does not depend on the MAME version.
 
 ## Generating
 
-On **gameData**:
-
-| Field | Use |
-|---|---|
-| MAME version | The version whose game list is used |
-| Output file | Where gameData.xml goes; its report goes next to it as `gameData-report.tsv` |
+[[Publish]] generates it, with credits.dat, from the MAME in **Settings**, to the gameData file named there; its
+report goes next to it as `gameData-report.tsv`.
 
 The generator also needs catver.ini from [progettosnaps](https://www.progettosnaps.net/catver/), for the same
 MAME release: it tells arcade games from the rest. nplayers.ini from
 [nplayers.arcadebelgium.be](https://nplayers.arcadebelgium.be) is optional: it gives each game its play mode.
-Both go in a folder of that version's `categorypath` (`folders` inside the MAME directory by default); fetch them
-on [[MAME versions|MAME-versions]], which also shows whether they are found.
-
-Generate runs as a normal run (see [[Runs]]). The output path is remembered.
+Both go in a folder of MAME's `categorypath` (`folders` inside the MAME directory by default); fetch them in
+**Settings** (see [[MAME versions|MAME-versions]]), which also shows whether they are found.
 
 A catver.ini for another MAME release gives a warning: sets it does not know are left out. If a self-check
 finds a line LEDSpicer would reject, no file is written and the run log says why.

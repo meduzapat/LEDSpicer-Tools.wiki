@@ -5,7 +5,7 @@ DIP switches or jumpers changed. Every profiler run starts the set from a copy o
 
 ## Seeding a queue
 
-On **Seeds**, pick a MAME version and a queue: that version's `found:needs_setup` results, or a [[Set lists|set list]].
+On **Seeds**, pick a queue: the `found:needs_setup` results, or a [[Set lists|set list]].
 The page shows the first set without an outcome.
 
 **Open in MAME** starts the game in a window on the computer running the interface, recording into an empty
@@ -34,7 +34,7 @@ date); a set with an outcome leaves every queue.
 Every seed with its NVRAM size, whether a CFG is kept and when it was saved:
 
 - **Re-seed** opens the set again; Good replaces the seed.
-- **Profile now** runs the profiler on that set on every MAME version, with "Run sets that already have a result".
+- **Profile now** runs the profiler on that set, with "Run sets that already have a result".
 - **Delete** removes the seed.
 
 Seeds serve every MAME version.

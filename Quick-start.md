@@ -18,21 +18,21 @@ everything the tools write (see [[Web interface]]).
 
 ## 3. Add your MAME
 
-On **MAME versions**, Browse to the directory that holds the `mame` binary and press Add.
+In **Settings**, Browse to the directory that holds the `mame` binary and press Save.
 See [[MAME versions]] for the layout and the plugin.
 
 ## 4. Profile a few games
 
-On **Profiler**, tick the version, type a few sets (for example `1942, sf2, galaga`) and press Start.
-The run page shows the progress; you can close the browser. The first run of a version builds its game list,
+On **Profiler**, type a few sets (for example `1942, sf2, galaga`) and press Start.
+The run page shows the progress; you can close the browser. The first run on a MAME version builds its game list,
 which takes a few minutes once.
 
 ## 5. Check, verify, publish
 
 - **Results** shows what was found per set ([[Profiler results]]).
 - Run the **Profiler** again with "Verify successes not verified yet": only verified results go into the data file.
-- **Publish** writes credits.dat for the [MAME Coin-Op plugin](https://github.com/meduzapat/LEDSpicer-MAME-CoinOp)
-  (see [[Publish]]).
+- **Publish** writes gameData and credits.dat for the [MAME Coin-Op plugin](https://github.com/meduzapat/LEDSpicer-MAME-CoinOp)
+  together (see [[Publish]]).
 
 ## Updating
 

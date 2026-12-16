@@ -1,4 +1,4 @@
-The **Results** page lists, per MAME version, what the [[Profiler]] found for each set. Filter by status or
+The **Results** page lists, for the MAME in Settings, what the [[Profiler]] found for each set. Filter by status or
 search a set or family; a set's page shows every field and, for errors, MAME's log. **Save these sets as a
 list** turns the filtered sets into a [set list](Set-lists), for example to retry them.
 
@@ -44,8 +44,3 @@ How the game spends credits; the plugin decides from it when a player has starte
 | coin | The coin itself buys the play; Start continues |
 | extend | Coins buy health or time; Start joins (Gauntlet) |
 | pool | Coins wait per player until a start turns them into lives (TMNT, The Simpsons) |
-
-## Comparing versions
-
-**Compare** shows two versions' results side by side. Most sets agree; differences are worth a look before
-you [[Publish]].
