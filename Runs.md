@@ -4,7 +4,8 @@ Profiler, gameData and Publish work runs in the background as a run. One run at 
 
 The run page shows the progress (sets done, elapsed time, time per set, time left and the
 expected end, counts by result, the last set) and the last 20 lines of the log, updated every 2 seconds.
-**Full log** opens the whole log in a new tab. Time per set is wall time with all jobs together. Closing the browser or stopping the interface does not stop the run; open the page
+A run with several steps (a profile followed by verify) shows each step with its own progress; a step starts
+only when the one before ended by itself. **Full log** opens the whole log in a new tab. Time per set is wall time with all jobs together. Closing the browser or stopping the interface does not stop the run; open the page
 again to see where it is.
 
 ## Buttons

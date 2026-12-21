@@ -32,6 +32,8 @@ list** turns the filtered sets into a [set list](Set-lists), for example to retr
 | start_field, start_cost | The input that starts each player and the credits it takes, separated by `\|` |
 | freeplay, freeplay_default, dips | The switches the plugin reads at launch |
 | power_cycle | The set only answered after a restart with its saved NVRAM |
+| encoding `text/N` | The on-screen credit text: 2 cells N bytes apart (negative: right to left). Read only while shown |
+| requires | DIP settings the result was profiled with (`port/mask=setting;...`); the plugin warns when they differ |
 
 ## Profiles
 

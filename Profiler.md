@@ -15,6 +15,17 @@ It records:
 Each set gets fresh temporary NVRAM and CFG directories: your own MAME settings, saves and plugins are never
 touched. Only the rompath is read from the version's `mame.ini`.
 
+Where it looks, most plausible first: the main CPU's RAM, RAM devices, other CPUs, shared memory, then
+battery backed memory (CMOS/NVRAM) that no CPU maps directly. The sound boards of Williams/Midway games are
+never searched: they echo the coin sound and look like credits.
+
+Some games keep their credits where Lua cannot read them as a number. As a last resort the profiler reads the
+credit count the game prints on screen (its text in memory, `text/N`). The plugin then reports credits only
+while that text is on screen; when it is hidden it keeps quiet.
+
+Some games are profiled with preferred DIP settings (Midway: Coinage Source = Dipswitch). The result records
+them in `requires`; the plugin warns when your machine differs.
+
 ## Running it
 
 On **Profiler**, pick a [set list](Set-lists) or type sets, and press Start. It runs on the MAME in Settings. Hover any option to see what it does. With neither, every set with coins is profiled: about 9,000 sets,
@@ -32,6 +43,9 @@ The buttons at the top fill the options for the common runs; check the form, the
 | Retry failed sets | Run sets whose result is an error | After timeouts or crashes |
 | Profile a list again | Run sets that already have a result, then picks the list | Rerun lists, freshly seeded sets |
 
+After an update of the tools that changes how counters are searched, use **Profile all again** with
+**Hints from** empty: a confirmed hint skips the search, so an old wrong pick would come back.
+
 ### Options
 
 | Option | Use |
@@ -39,7 +53,7 @@ The buttons at the top fill the options for the common runs; check the form, the
 | Only sets found in the rompath | Skip sets you do not have |
 | Run sets that already have a result | Profile again (after an update of the tools) |
 | Run sets whose result is an error | Retry errors, e.g. after adding ROMs or CHDs |
-| Verify successes not verified yet | A second, independent run confirms each success; only verified results are published |
+| Verify successes not verified yet | A second, independent run confirms each success; only verified results are published. Ticked with any option above (or Hints from), it reads **Then verify the new successes**: once the run ends by itself, verify runs on the same sets with the same jobs, timeouts and status |
 | Jobs | Sets run in parallel; the default comes from Settings. Some sets take 3 GB of memory: keep it around 8 on a 32 GB machine |
 | Timeout, s / Emulated seconds | Limits per set, wall clock and emulated time |
 | Lowest driver status | `imperfect` by default; `preliminary` also runs games MAME marks as not working |
@@ -50,8 +64,8 @@ A run can be stopped at any time ([[Runs]]); starting the same run again continu
 
 ## A normal cycle
 
-1. Profile the sets.
-2. Run again with **Verify successes not verified yet**.
+1. Profile the sets, with **Then verify the new successes** ticked: one run does both steps (a night for every set).
+   Or run **Verify successes not verified yet** on its own afterwards.
 3. Check [[Profiler results]], [[Publish]].
 
 On a new MAME version, the first run with **Hints from** the old version's results mostly confirms known
@@ -74,3 +88,5 @@ directory:
     PATH=$PWD:$PATH php ~/LEDSpicer-Tools/mame-credits/discover.php --data ~/ledspicer-work --sets @list.txt
 
 `discover.php --help` lists every option.
+
+`--plugin-test` tests the coinop plugin on the published credits.dat instead of profiling: see [[Plugin test]].

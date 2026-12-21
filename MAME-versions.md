@@ -50,6 +50,8 @@ to the published file:
 
 A `git pull` in the plugin checkout updates it.
 
+Debug: run MAME with -verbose to log sets without data; the plugin menu shows the data and connection state.
+
 ## Moving to a new MAME
 
 1. Set the new directory in **Settings**, fetch its support files and link the plugin as above.
