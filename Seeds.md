@@ -7,7 +7,7 @@ from a copy of it.
 
 ## Making a seed by hand
 
-The **Seeds** page does all of this for you, without touching MAME's own folders: see [[Seeding]].
+The **Prepare** page does all of this for you, without touching MAME's own folders: see [[Seeding]].
 By hand:
 
 1. Empty MAME's NVRAM folder for the set (move it away if you want to keep it).
@@ -38,5 +38,5 @@ not, make it again on the version that fails.
 
 ## Tips
 
-- A seed holds what you set: change nothing else, the default coinage must stay.
+- A seed holds what you set: change nothing the setup does not ask for (see [[Seeding]] for players and coinage).
 - A game that still ends `needs_setup` with a seed may simply not work in that MAME version.

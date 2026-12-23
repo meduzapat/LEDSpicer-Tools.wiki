@@ -50,7 +50,10 @@ to the published file:
 
 A `git pull` in the plugin checkout updates it.
 
-Debug: run MAME with -verbose to log sets without data; the plugin menu shows the data and connection state.
+The plugin's menu (**Plugin options > LEDSpicer CoinOp**) shows its port, whether data was found for the running game (found, unknown,
+missing, settings differ) and whether LEDSpicer is connected. A missing credits.dat, or a DIP switch that differs from the settings the
+data was measured with (for example Mortal Kombat's Coinage Source), also shows a message on screen. Run MAME with `-verbose` to log sets
+that have no data.
 
 ## Moving to a new MAME
 

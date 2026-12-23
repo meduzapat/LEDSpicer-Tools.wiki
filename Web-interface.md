@@ -19,12 +19,11 @@ Keep the same one when you move to a new MAME: the old version's results can the
 | Path | Content |
 |---|---|
 | `settings.ini` | Listen address and port, login, runs kept, profiler jobs, the MAME directory and output paths |
-| `results/mame_<version>/` | Profiler results, logs and credits.dat per MAME version |
-| `cache/` | MAME's game list per version, built on the first run (slow once) |
+| `results/mame_<version>/` | Profiler results, [[Plugin test]] results, logs and credits.dat per MAME version |
+| `cache/` | MAME's machine list, built when MAME changes (see below) |
 | `seeds/` | First-boot setups: `nvram/<set>/`, `cfg/<set>.cfg`, the review and the open sessions (see [[Seeding]]) |
-| `config/` | Your own `ignore.txt`, `overrides.txt` and `tuning.txt` lines, read after the tools' own |
+| `config/` | Your own `ignore.txt`, `overrides.txt`, `tuning.txt` and `seeding.txt` lines, read after the tools' own, and the machine profiles (`machines.txt`) |
 | `lists/` | [[Set lists]] |
-| `tests/` | [[Plugin test]] results, `<version>.tsv`, and the test in progress |
 | `runs/` | The run in progress and the latest ended ones (see [[Runs]]) |
 | `output/` | gameData.xml and the published credits-<version>.dat files |
 
@@ -34,22 +33,36 @@ Keep the same one when you move to a new MAME: the old version's results can the
 |---|---|
 | Dashboard | What is running, what ended since the last visit, the results and the run history ([[Runs]]) |
 | Profiler | Start the [[Profiler]] |
-| Results | [[Profiler results]] per set |
-| Set lists | [[Set lists]] |
-| Seeds | [[Seeding]]: first-boot setups by hand, and the seed list |
+| Results | [[Profiler results]] per set, filters, lists from what they show |
+| Set lists | [[Set lists]]: import, review and prune |
+| Prepare | [[Seeding]]: setups by hand for the profiler, and what is saved for Discovery |
 | Plugin test | [[Plugin test]]: a set in MAME with the coinop plugin, checked against what it reports |
+| Machines | [[Machines]]: how your cabinet runs each set |
 | Publish | [[Publish]] gameData and credits.dat together |
-| Settings | The MAME directory and its support files ([[MAME versions]]), address, port, login, runs kept, profiler jobs |
+| Deploy | [[Deploy]]: copy what the cabinet needs into one directory |
+| Settings | The MAME directory and its support files ([[MAME versions]]), address, port, login, runs kept, rows per page, profiler jobs, Deploy |
+
+## After a MAME update
+
+The tools read MAME's machine list once per MAME binary and keep it in the working directory's cache. The first page you open after MAME
+changes shows **MAME cache** with a progress bar (MAME writing its list, then machines read); it takes under a minute, and the page you
+asked for opens by itself. Settings and runs never wait for it. If the build fails, the page shows the error and a **Retry** button.
 
 ## Settings
 
 - **Listen address and port**: 127.0.0.1:16164 by default; applied on the next start.
 - **Runs kept**: ended runs kept in the history, 10 by default; older ones are deleted.
+- **Rows per page**: how many rows every long table shows per page, 500 by default.
 - **Profiler jobs**: MAME processes per profiler run, filled into the Profiler form and used by Profile now.
   Empty uses one per CPU core; lower it if big sets run out of memory (8 is safe on 32 GB).
 - **Username / Password**: see Security
+- **Deploy directory**: where [[Deploy]] writes (absolute path).
+- **Resources**: one row per source directory with its type (snap, titles, marquees, movies...); several rows of one type are tried in
+  order. For each set Deploy copies `<set>.*` and the `<set>/` directory from the first source holding any. A source missing when Deploy
+  runs is skipped. Snap and titles images also show as previews on the Prune page.
 
-Every field and button explains itself on hover.
+Every field and button explains itself on hover. A required field left empty gets a red border when you press the button, with the
+browser's own message; the border clears as you type.
 
 ## Security
 

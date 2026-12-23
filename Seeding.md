@@ -1,33 +1,42 @@
-Some games need a first-boot setup by hand (calibration, settings, jumpers) before they react to coins. The
-profiler marks them `found:needs_setup`. A seed is that setup saved once: the set's NVRAM, and its CFG when
-DIP switches or jumpers changed. Every profiler run starts the set from a copy of its seed, so MAME's own
-`nvram/` and `cfg/` are never used or polluted (see [[Seeds]] for how the profiler uses them).
+Sets the profiler cannot fully prepare itself are set up here by hand (first boot, most players, 1 coin / 1 credit), with no
+coins: their NVRAM, and the DIP switches and machine configuration in their CFG, are saved for Discovery. What is saved is the
+set's **seed**. Every profiler run starts the set from a copy of it, so MAME's own `nvram/` and `cfg/` are never used or polluted
+(see [[Seeds]] for how the profiler uses them, and [[Machines]] for what your cabinet runs).
 
-## The Seeds page
+## NVRAM or DIP switches
+
+Some machines have NVRAM (battery or EEPROM memory holding their service-menu settings), others keep every setting in DIP switches
+(Pac-Man, 005, Wonder Boy in Monster Land, The King of Dragons). The first time a set opens here, MAME boots it for two seconds
+without a window to find out; the answer is remembered per MAME version. The buttons follow: they say **NVRAM**, or **CFG** for a
+machine without NVRAM, where you set the DIP switches and machine configuration in MAME's menu (Tab). If MAME fails on the set, the
+page shows MAME's error.
+
+## The Prepare page
 
 Two tabs: **Queue** works through many sets one after another, **Single set** opens any set by name (for
 example to change its DIP switches and profile it again).
 
 ### Queue
 
-Pick a queue (the `found:needs_setup` results, or a [[Set lists|set list]]) and press **Start**. Tick
-**Include sets with an outcome** to bring back sets already seeded or reviewed, e.g. to add a CFG they lack.
+Pick a queue and press **Start**: **Needs a first-boot setup** (`found:needs_setup`), **Fewer players than the game offers**
+(`success:fewer_players`), or a [set list](Set-lists). Tick
+**Include sets with an outcome** to bring back sets already saved or reviewed, e.g. to change their settings.
 The page shows the first set without an outcome. **Abort queue** ends the queue: outcomes already given stay
 saved; if MAME is open it is stopped and that recording is dropped.
 
 ### Single set
 
-Type a set and press **Show**. Same buttons as the queue, except **Skip** is called **Discard**: it drops
-the recording and leaves the seed as it was.
+Type a set and press **Show**; typing suggests matching sets as `set: title`. Same buttons as the queue, except **Skip** is called **Discard**: it drops
+the recording and leaves what is saved as it was.
 
-## Recording a seed
+## Recording
 
 | Button | Effect |
 |---|---|
-| Create seed | Opens MAME from empty NVRAM, as a first boot |
-| Edit seed | Opens MAME from a copy of the saved seed, to change its settings (only when a seed exists) |
-| Delete seed | Deletes the seed's NVRAM and CFG: the profiler boots the set empty |
-| Delete CFG | Deletes the CFG alone: the NVRAM stays, DIP switches go back to their defaults (only when the seed has one) |
+| Create NVRAM (or CFG) | Opens MAME from empty NVRAM, as a first boot (CFG: with factory DIP switches) |
+| Edit NVRAM (or CFG) | Opens MAME from a copy of what is saved, to change its settings (only when something is saved) |
+| Delete NVRAM (or CFG) | Deletes what is saved, NVRAM and CFG: the profiler boots the set empty, with factory DIP switches |
+| Delete CFG, next to Delete NVRAM | Deletes the CFG alone: the NVRAM stays, DIP switches go back to their defaults (only when both are saved) |
 
 MAME starts in a window on the computer running the interface, recording into a scratch folder
 (`seeds/scratch/<set>/`). Set the game up, press **Shift+F3** (hard reset, like a power cycle): it should not
@@ -36,18 +45,17 @@ MAME wrote and MAME's own messages (a missing ROM shows here).
 
 | Outcome | Effect |
 |---|---|
-| Save seed | The recording becomes the set's seed, replacing an older one. Tick **Keep CFG** when DIP switches or jumpers changed (G-NET: JP1 off after the flash). MAME writes a CFG on every exit, also for remapped keys: keep it only when needed. |
-| Test | Plays the recording in a throwaway copy, deleted when MAME quits, to check the setup holds; the recording stays as it is |
-| Rerun | Drops the recording and starts again the same way (empty, or from the seed) |
+| Save NVRAM (or CFG) | The recording is saved for Discovery, replacing an older one. The CFG keeps only the DIP switch and machine configuration settings that differ from the factory ones (G-NET: JP1 off after the flash), never remapped keys, coin counters or video choices |
+| Test | Plays the recording in a throwaway copy, deleted when MAME quits, to check the setup holds; the recording stays as it is. Works for NVRAM and CFG |
+| Rerun | Drops the recording and starts again the same way (empty, or from what is saved) |
 | Skip (Discard) | Drops the recording. In a queue nothing is recorded and the set shows up again next time |
-| Seed not needed | The set leaves the queue |
+| Not needed | The set leaves the queue |
 | Ignore | Adds `<set> <cause>` to your `config/ignore.txt` (broken, seeding_fails, not_working): the profiler skips the set |
 
-One set seeds at a time. While its MAME is open, and until it gets an outcome, the Seeds page shows only that
-set. Leaving the page is fine: MAME keeps running, and the Dashboard links back to the set. Profile now and
+One set at a time. While its MAME is open, and until it gets an outcome, the page shows only that set. Leaving the page is fine: MAME keeps running, and the Dashboard links back to the set. Profile now and
 profiler runs are not blocked.
 
-Seed not needed and Ignore take an optional note. Outcomes go to `seeds/review.tsv` (set, version, outcome, note,
+Not needed and Ignore take an optional note. Outcomes go to `seeds/review.tsv` (set, version, outcome, note,
 date); a set with an outcome leaves every queue.
 
 ## Seeding guide
@@ -65,15 +73,21 @@ yours in `<work>/config/`), one per line: `<key> <kind> <text>`. The key is a se
 
 **Add to guide** under the set appends a note to your file.
 
+The page also says what the profiler cannot do itself:
+
+- **Set the most players the game offers in its own menu**, when it proved fewer players than MAME lists.
+- **Set 1 coin / 1 credit in the game's own menu, if it has one**, when no coinage DIP switch has that setting (otherwise the
+  profiler sets it by itself).
+
 Examples: mk, mk2 need Coinage Source = Dipswitch; term2 needs both guns calibrated; the Midway Wolf unit
 (NBA Hangtime, WWF WrestleMania...) credits no coins on its first boot, so boot it once to attract mode and quit.
 
-## The seed list
+## Saved for Discovery
 
-Every seed with its NVRAM size, whether a CFG is kept and when it was saved:
+Every saved set with its NVRAM size, whether a CFG is kept and when it was saved; sort it by Set, CFG or Saved:
 
 - **Edit** opens the set in the Single set tab.
 - **Profile now** runs the profiler on that set, with "Run sets that already have a result".
-- **Delete seed** removes the seed.
+- **Delete** removes what is saved for the set.
 
 Seeds serve every MAME version.

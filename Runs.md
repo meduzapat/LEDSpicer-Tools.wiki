@@ -1,4 +1,4 @@
-Profiler, gameData and Publish work runs in the background as a run. One run at a time.
+Profiler, Publish and Deploy work runs in the background as a run. One run at a time.
 
 ## Following a run
 
@@ -7,6 +7,8 @@ expected end, counts by result, the last set) and the last 20 lines of the log, 
 A run with several steps (a profile followed by verify) shows each step with its own progress; a step starts
 only when the one before ended by itself. **Full log** opens the whole log in a new tab. Time per set is wall time with all jobs together. Closing the browser or stopping the interface does not stop the run; open the page
 again to see where it is.
+
+**Back to …** at the top returns to the page that started the run (Profiler, Prepare, Publish or a set's page).
 
 ## Buttons
 

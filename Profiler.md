@@ -12,6 +12,13 @@ It records:
 - how each player starts and what it costs, and how the game behaves (its profile, see [[Profiler results]]),
 - the free play and other DIP switches that change what the plugin should report.
 
+When a game's Start opens a menu that a button answers (players, category, level), the profiler records Start as the start input, not
+the button: it checks from a reset that the same buttons spend nothing without Start.
+
+Every set is profiled as the widest paid machine it can be: the players and coin slot switches at their most players and slots, the
+cabinet layout as the factory set it, and 1 coin 1 credit where a DIP switch offers it. A cabinet set up with fewer players is trimmed
+when you publish (see [[Machines]]).
+
 Each set gets fresh temporary NVRAM and CFG directories: your own MAME settings, saves and plugins are never
 touched. Only the rompath is read from the version's `mame.ini`.
 
@@ -77,7 +84,7 @@ Sets that are not worth it are skipped with a reason: fruit, gambling, medal, me
 machines, sets with no coin input, BIOS and device entries, games MAME marks as preliminary (unless asked),
 and a list of broken or uncommon games. They show as `skipped:<reason>` in the run summary.
 
-Games that need a setup on their first boot (calibration, a flash update, settings) need a seed: see [[Seeding]].
+Games that need a setup on their first boot (calibration, a flash update, settings) need a seed, made on the **Prepare** page: see [[Seeding]].
 
 ## From the command line
 

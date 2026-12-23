@@ -29,7 +29,7 @@ reset). Most results are stable; the ones that change are reported for research.
 
 ## A game needs a setup on first boot
 
-Make a seed on the **Seeds** page: see [[Seeding]].
+Set it up on the **Prepare** page: see [[Seeding]].
 
 ## How can it find the credits of every game?
 

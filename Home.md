@@ -6,14 +6,16 @@ interface or from the command line.
 
 ## Web interface
 
-Runs every tool from a browser on the same computer: profiling, results, lists, seeds, plugin tests, publishing.
+Runs every tool from a browser on the same computer: profiling, results, lists, setups, plugin tests, publishing, deploying.
 
 - [[Web interface]]: starting it, the working directory, settings.
 - [[MAME versions]]: the MAME directory, the plugin, moving to a new MAME.
 - [[Runs]]: follow, stop, rerun and pack a run.
 - [[Set lists]]: families, statuses and custom lists.
-- [[Seeding]]: first-boot setups by hand, the seed list.
+- [[Seeding]]: the Prepare page, setups by hand for the profiler.
+- [[Machines]]: how your cabinet runs each set.
 - [[Plugin test]]: play a set with the coinop plugin and check what it reports.
+- [[Deploy]]: copy what the cabinet needs into one directory.
 
 ## MAME Coin-Op Profiler
 

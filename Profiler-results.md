@@ -1,6 +1,35 @@
-The **Results** page lists, for the MAME in Settings, what the [[Profiler]] found for each set. Filter by status or
-search a set or family; a set's page shows every field and, for errors, MAME's log. **Save these sets as a
-list** turns the filtered sets into a [set list](Set-lists), for example to retry them.
+The **Results** page lists, for the MAME in Settings, what the [[Profiler]] found for each set. Filter by status or search a set, a
+family or a title (typing suggests matching sets as `set: title`), and click a column title to sort by it (again for descending). Long
+results are split into pages (Settings, Rows per page).
+
+## Choosing the sets
+
+**Source** picks the sets to show:
+
+| Source | Sets |
+|---|---|
+| Results | The profiler's results, the default |
+| ROM set | Every runnable machine whose ROMs, or its parent's, are in the rompath, without BIOS, device and mechanical machines or ignored sets |
+| List | Any saved [set list](Set-lists) |
+
+Sets without a result show an empty status. ROM set counts a clone as present when its parent's zip is there: right for merged sets, too
+many for split ones.
+
+**Filters**: category (starts with, from catver.ini), year from and to, manufacturer (contains), minimum driver status, and in or not in
+a list. A set this MAME version does not know passes only the list filter.
+
+**The list row** acts on the sets shown: type or pick a list name, then **Replace** (the list becomes these sets), **Add to** (creates
+the list if needed) or **Remove from**. **Add to Deploy** adds them to the [[Deploy]] list.
+
+**Columns** chooses which columns show; the less used ones (cpu, address, encoding, dips...) are off at first. **Expand** widens the
+table to the whole window; otherwise it scrolls sideways. The browser remembers both.
+
+## A set's page
+
+Every set name in the interface (Results, Publish, Prepare, Plugin test, the **overview** link on Machines) opens the set's page. It
+shows the set's result, its last plugin test, what is saved for Discovery and its machine profile side by side, with **Profile now**,
+**Add to Deploy**, **Test plugin**, **Prepare** and **Machine profile**. Below that are every result field and, for errors, MAME's log.
+**Back to …** returns to the page you came from, with its filter and page.
 
 ## Status
 
@@ -9,6 +38,8 @@ list** turns the filtered sets into a [set list](Set-lists), for example to retr
 | `success` | Counter found and a start spent credits | Verify it |
 | `success:override` | Found, completed from the reviewed overrides | Verify it |
 | `success:partial` | The time limit ended the run; the players proven before it are kept | Usually fine; a rerun may find more players |
+| `success:fewer_players` | Fewer players proven than the game has; its players setting may live in NVRAM | [Prepare](Seeding) it with the most players, profile again |
+| `found:coinage_mismatch` | The profiler set 1 coin 1 credit, but the counter it found reads another coinage: a misread | Report it |
 | `found:no_spend` | Counter found, but no input spent a credit: coins buy time or health, the coin starts the game, or the start was missed | Usually not a bug |
 | `found:no_start` | Counter found, but the presses only changed bytes that follow the inputs | Profile again later; report it if it stays |
 | `found:no_reaction` | Nothing changed with the coins | Usually a game that needs a [seed](Seeding) |

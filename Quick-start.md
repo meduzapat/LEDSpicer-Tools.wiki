@@ -24,8 +24,8 @@ See [[MAME versions]] for the layout and the plugin.
 ## 4. Profile a few games
 
 On **Profiler**, type a few sets (for example `1942, sf2, galaga`) and press Start.
-The run page shows the progress; you can close the browser. The first run on a MAME version builds its game list,
-which takes a few minutes once.
+The run page shows the progress; you can close the browser. The first page you open after setting a MAME builds its
+game list, which takes under a minute once.
 
 ## 5. Check, verify, publish
 

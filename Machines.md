@@ -1,15 +1,18 @@
 # Machines
 
-The Machines page keeps each game's **machine profile**: how your cabinet runs it. Publish writes it into gameData (which LEDSpicer's emitter reads) and trims credits.dat (which the coinop plugin reads) to the same players.
+The Machines page is each set's **Deployment profile**: how your cabinet runs it. MAME's own nvram and cfg are the set's
+Deployment files. What the profiler plays is separate: see [[Seeding]]. Publish writes the shape into gameData (which LEDSpicer's emitter reads) and trims credits.dat (which the coinop plugin reads) to the same players.
 
 A profile covers only the settings that change what lights up:
 
 | Setting | What it changes |
 |---|---|
-| Layout (upright or cocktail) | Players taking turns: a cocktail gives each player their own controls |
-| Control panels (one or two) | Players taking turns: on player 1's controls (one panel) or their own (two) |
 | Players | Which players get controls and starts |
+| Controllers (Simultaneous, Alternating, Shared) | Whether players who take turns have their own controls or share one set |
 | Coin slots | Which coin LEDs exist |
+
+The play mode comes from nplayers.ini, the overrides and your Controllers choice. The cabinet DIP switches (upright or cocktail, one or
+two panels) are kept with the profile but do not decide it, because they mean different things per game.
 
 Coinage and free play are not shape: the plugin reads them live.
 
@@ -27,18 +30,28 @@ A plain set name covers its clones too. `=set` covers that set alone.
 
 ## The page
 
-The list shows every game with shape DIP switches: what is published now, the factory shape, and what MAME's own settings (its cfg) say. Filters:
+Every set with shape DIP switches or more than one player is listed: what is published now, the factory shape, and what MAME's own settings (its cfg) say. Filters:
 
 - **Differs from factory**: your changes.
 - **Differs from MAME's cfg**: games MAME runs with other settings than their profile. **Use MAME's settings for all** copies them into the profiles.
 - **Has settings the shape map lacks**: DIP settings the tools can't translate yet (report them).
 
-Click a game to edit it:
+The search suggests matching sets as you type (`set: title`). Long lists are split into pages (Settings, Rows per page); click Set to sort.
 
-- Pick the DIP settings and **Save**. **This set only** keeps the change off its clones. **Reset to factory** removes the game's own lines.
-- **Open in MAME** runs the game. Press <kbd>Tab</kbd>, set the DIP switches (or Machine Configuration), then quit with <kbd>Esc</kbd>. MAME saves them to its cfg, and **Use MAME's settings** copies them into the profile.
+Click a game to edit it (the **overview** link next to its name opens the set's page):
 
-The Tools UI reads MAME's cfg and never writes it.
+- Pick the DIP settings and **Save**: it writes `machines.txt` and sets the DIP switches in MAME's cfg. **This set only** keeps the change off its clones. **Reset to factory** removes the game's own lines.
+- **Players** appears when no DIP switch sets the players: choose the number, then set the same in the game's own menu (if it has one)
+  with Launch.
+- **Controllers** appears for games where players take turns. One player has no Controllers choice.
+- **Start from Discovery** copies the files saved on [Prepare](Seeding) (NVRAM, CFG) into MAME's own folders, then sets the saved DIP
+  switches. Tick **Replace what MAME has** to start over.
+- **Launch** runs MAME with the Deployment files and keeps what you change: <kbd>Tab</kbd> for the DIP switches (or Machine
+  Configuration), the game's own menu for the rest, <kbd>Esc</kbd> to quit. It is not a test.
+- **Test** runs MAME on a throwaway copy of the files.
+- **Use MAME's settings** takes DIP changes made in MAME's menu back into the profile.
+
+The Tools UI writes only the shape DIP switches into MAME's cfg; the rest of the file stays.
 
 ## Set up once
 
