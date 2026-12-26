@@ -11,6 +11,9 @@ The directory is set in Settings, under Deploy (see [[Web interface]]). Each par
 | Resources | Artwork, snaps, videos... from the sources in Settings |
 | gameData and credits.dat | As published (see [[Publish]]); tick **gameData and credits.dat with only the Deploy list's sets** to trim both to the list |
 
+The page warns when published files are behind (see [[Publish]]). Seeded sets without Deployment files boot blank: start them on
+[[Machines]] first.
+
 Untick a part to leave it alone. Files already there and unchanged are kept, so a second Deploy is fast; files of sets no longer in the
 list are removed.
 

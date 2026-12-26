@@ -3,6 +3,14 @@ coins: their NVRAM, and the DIP switches and machine configuration in their CFG,
 set's **seed**. Every profiler run starts the set from a copy of it, so MAME's own `nvram/` and `cfg/` are never used or polluted
 (see [[Seeds]] for how the profiler uses them, and [[Machines]] for what your cabinet runs).
 
+## Shared seeds
+
+A parent and its clones on the same hardware (same driver source and DIP switches) share one seed. mk, for example, splits into three
+groups: T-Unit, Y-Unit rev 1-2 and Y-Unit rev 3+. A set without a seed of its own uses its group's, the parent's first, and shows
+**Inherits the seed of** that set. **Edit** opens MAME from that seed; saving gives the set its own, which then wins.
+
+**Seed group** on a set lists the sets sharing the seed and marks the seeded ones.
+
 ## NVRAM or DIP switches
 
 Some machines have NVRAM (battery or EEPROM memory holding their service-menu settings), others keep every setting in DIP switches
@@ -21,7 +29,13 @@ example to change its DIP switches and profile it again).
 Pick a queue and press **Start**: **Needs a first-boot setup** (`found:needs_setup`), **Fewer players than the game offers**
 (`success:fewer_players`), or a [set list](Set-lists). Tick
 **Include sets with an outcome** to bring back sets already saved or reviewed, e.g. to change their settings.
-The page shows the first set without an outcome. **Abort queue** ends the queue: outcomes already given stay
+The page shows the first set without an outcome.
+
+A queue from a list skips sets that inherit a seed, and passes over sets without NVRAM by itself, marking them not needed: the profiler
+sets their DIP switches at boot. A set whose result needs a first-boot setup or more players stays. The queue line says how many were
+passed over (hover for the names). **Include sets with an outcome** turns both off.
+
+**Abort queue** ends the queue: outcomes already given stay
 saved; if MAME is open it is stopped and that recording is dropped.
 
 ### Single set
@@ -29,12 +43,14 @@ saved; if MAME is open it is stopped and that recording is dropped.
 Type a set and press **Show**; typing suggests matching sets as `set: title`. Same buttons as the queue, except **Skip** is called **Discard**: it drops
 the recording and leaves what is saved as it was.
 
+Opened with **Prepare** on a set's page, MAME opens at once (with what is saved, if anything) and the outcome goes back there.
+
 ## Recording
 
 | Button | Effect |
 |---|---|
 | Create NVRAM (or CFG) | Opens MAME from empty NVRAM, as a first boot (CFG: with factory DIP switches) |
-| Edit NVRAM (or CFG) | Opens MAME from a copy of what is saved, to change its settings (only when something is saved) |
+| Edit NVRAM (or CFG) | Opens MAME from a copy of what is saved, or of the seed the set inherits, to change its settings (only when there is one) |
 | Delete NVRAM (or CFG) | Deletes what is saved, NVRAM and CFG: the profiler boots the set empty, with factory DIP switches |
 | Delete CFG, next to Delete NVRAM | Deletes the CFG alone: the NVRAM stays, DIP switches go back to their defaults (only when both are saved) |
 
@@ -45,7 +61,7 @@ MAME wrote and MAME's own messages (a missing ROM shows here).
 
 | Outcome | Effect |
 |---|---|
-| Save NVRAM (or CFG) | The recording is saved for Discovery, replacing an older one. The CFG keeps only the DIP switch and machine configuration settings that differ from the factory ones (G-NET: JP1 off after the flash), never remapped keys, coin counters or video choices |
+| Save NVRAM (or CFG) | The recording is saved for Discovery, replacing an older one. The CFG keeps only the DIP switch and machine configuration settings that differ from the factory ones (G-NET: JP1 off after the flash), never remapped keys, coin counters or video choices. Every set the seed serves that MAME has no nvram or cfg for gets its Deployment files started from it, to adjust on [[Machines]] |
 | Test | Plays the recording in a throwaway copy, deleted when MAME quits, to check the setup holds; the recording stays as it is. Works for NVRAM and CFG |
 | Rerun | Drops the recording and starts again the same way (empty, or from what is saved) |
 | Skip (Discard) | Drops the recording. In a queue nothing is recorded and the set shows up again next time |
@@ -91,3 +107,13 @@ Every saved set with its NVRAM size, whether a CFG is kept and when it was saved
 - **Delete** removes what is saved for the set.
 
 Seeds serve every MAME version.
+
+## Seeds newer than their results
+
+**N sets have a seed newer than their result, or no result yet** counts the sets in your rompath whose seed, their own or inherited,
+changed after they were last profiled, or that were never profiled with it. **Profile them** runs the profiler on exactly those. The Dashboard shows the same count.
+
+## Starting over
+
+**Clean Prepare files** (type DELETE) moves every seed, recording and outcome to `seeds_old` in the working directory. One backup is
+kept: the next clean replaces it, and the page shows its date.

@@ -15,9 +15,13 @@ It records:
 When a game's Start opens a menu that a button answers (players, category, level), the profiler records Start as the start input, not
 the button: it checks from a reset that the same buttons spend nothing without Start.
 
+A game whose coin itself joins the player (no credit for the first coin, then one per coin) is recorded with the coin profile and no
+start input.
+
 Every set is profiled as the widest paid machine it can be: the players and coin slot switches at their most players and slots, the
 cabinet layout as the factory set it, and 1 coin 1 credit where a DIP switch offers it. A cabinet set up with fewer players is trimmed
-when you publish (see [[Machines]]).
+when you publish (see [[Machines]]). When that widest machine fails, the profiler tries the set again at its factory settings; such a
+result shows as `success:shape_fallback`. Verify runs on the same machine as the profile, at 1 coin 1 credit too.
 
 Each set gets fresh temporary NVRAM and CFG directories: your own MAME settings, saves and plugins are never
 touched. Only the rompath is read from the version's `mame.ini`.
@@ -28,10 +32,10 @@ never searched: they echo the coin sound and look like credits.
 
 Some games keep their credits where Lua cannot read them as a number. As a last resort the profiler reads the
 credit count the game prints on screen (its text in memory, `text/N`). The plugin then reports credits only
-while that text is on screen; when it is hidden it keeps quiet.
+while that text is on screen: `credits 0` when it stays blank after the start or a reset, nothing when it hides later.
 
 Some games are profiled with preferred DIP settings (Midway: Coinage Source = Dipswitch). The result records
-them in `requires`; the plugin warns when your machine differs.
+them in `requires`; [[Machines]] writes them into MAME's cfg, and the plugin warns when your machine differs.
 
 ## Running it
 
@@ -49,6 +53,7 @@ The buttons at the top fill the options for the common runs; check the form, the
 | Verify results | Verify successes not verified yet | After a run, before you publish |
 | Retry failed sets | Run sets whose result is an error | After timeouts or crashes |
 | Profile a list again | Run sets that already have a result, then picks the list | Rerun lists, freshly seeded sets |
+| Find game state | Find the game state | After verify, before you publish (see below) |
 
 After an update of the tools that changes how counters are searched, use **Profile all again** with
 **Hints from** empty: a confirmed hint skips the search, so an old wrong pick would come back.
@@ -61,6 +66,7 @@ After an update of the tools that changes how counters are searched, use **Profi
 | Run sets that already have a result | Profile again (after an update of the tools) |
 | Run sets whose result is an error | Retry errors, e.g. after adding ROMs or CHDs |
 | Verify successes not verified yet | A second, independent run confirms each success; only verified results are published. Ticked with any option above (or Hints from), it reads **Then verify the new successes**: once the run ends by itself, verify runs on the same sets with the same jobs, timeouts and status |
+| Find the game state | Finds the byte that tells attract from play (see below). Not together with verify |
 | Jobs | Sets run in parallel; the default comes from Settings. Some sets take 3 GB of memory: keep it around 8 on a 32 GB machine |
 | Timeout, s / Emulated seconds | Limits per set, wall clock and emulated time |
 | Lowest driver status | `imperfect` by default; `preliminary` also runs games MAME marks as not working |
@@ -69,11 +75,21 @@ After an update of the tools that changes how counters are searched, use **Profi
 
 A run can be stopped at any time ([[Runs]]); starting the same run again continues where it stopped.
 
+### Game state
+
+**Find game state** looks for the byte that tells a game being played from its attract mode, so the plugin can report `idle` and
+`playing`. It takes verified successes only and plays two whole games of each, so it is slow: up to an hour a set. Sets that already have
+a game state result are skipped unless **Run sets that already have a result** is ticked. Publish afterwards: what it found goes into
+credits.dat as `game=`. [[Profiler results]] shows the outcome per set.
+
 ## A normal cycle
 
 1. Profile the sets, with **Then verify the new successes** ticked: one run does both steps (a night for every set).
    Or run **Verify successes not verified yet** on its own afterwards.
+2. Optional: **Find game state**.
 3. Check [[Profiler results]], [[Publish]].
+
+After that, the Dashboard's **Bring up to date** repeats the cycle for the sets whose seed changed (see [[Web interface]]).
 
 On a new MAME version, the first run with **Hints from** the old version's results mostly confirms known
 locations instead of searching (see [[MAME versions]]).

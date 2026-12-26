@@ -2,13 +2,14 @@ Standalone tools for [LEDSpicer](https://github.com/meduzapat/LEDSpicer). Each t
 interface or from the command line.
 
 - [[Quick start]]: install, start the interface, first run.
+- [[Cabinet setup]]: the whole way, from a clean MAME to a deployed cabinet.
 - [[FAQ]]: common questions and setup problems.
 
 ## Web interface
 
 Runs every tool from a browser on the same computer: profiling, results, lists, setups, plugin tests, publishing, deploying.
 
-- [[Web interface]]: starting it, the working directory, settings.
+- [[Web interface]]: starting it, the Dashboard, the working directory, settings, setup packs.
 - [[MAME versions]]: the MAME directory, the plugin, moving to a new MAME.
 - [[Runs]]: follow, stop, rerun and pack a run.
 - [[Set lists]]: families, statuses and custom lists.

@@ -34,6 +34,10 @@ game list, which takes under a minute once.
 - **Publish** writes gameData and credits.dat for the [MAME Coin-Op plugin](https://github.com/meduzapat/LEDSpicer-MAME-CoinOp)
   together (see [[Publish]]).
 
+## Next
+
+To set up a whole cabinet, follow [[Cabinet setup]].
+
 ## Updating
 
     git -C ~/LEDSpicer-Tools pull

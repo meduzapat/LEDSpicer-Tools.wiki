@@ -21,7 +21,8 @@ Keep the same one when you move to a new MAME: the old version's results can the
 | `settings.ini` | Listen address and port, login, runs kept, profiler jobs, the MAME directory and output paths |
 | `results/mame_<version>/` | Profiler results, [[Plugin test]] results, logs and credits.dat per MAME version |
 | `cache/` | MAME's machine list, built when MAME changes (see below) |
-| `seeds/` | First-boot setups: `nvram/<set>/`, `cfg/<set>.cfg`, the review and the open sessions (see [[Seeding]]) |
+| `seeds/` | First-boot setups, shared by a family's sets on the same hardware: `nvram/<set>/`, `cfg/<set>.cfg`, the review and the open sessions (see [[Seeding]]) |
+| `seeds_old/`, `pack_old.tar.xz` | The backups Clean Prepare files and a Setup pack import leave |
 | `config/` | Your own `ignore.txt`, `overrides.txt`, `tuning.txt` and `seeding.txt` lines, read after the tools' own, and the machine profiles (`machines.txt`) |
 | `lists/` | [[Set lists]] |
 | `runs/` | The run in progress and the latest ended ones (see [[Runs]]) |
@@ -31,7 +32,7 @@ Keep the same one when you move to a new MAME: the old version's results can the
 
 | Page | Use |
 |---|---|
-| Dashboard | What is running, what ended since the last visit, the results and the run history ([[Runs]]) |
+| Dashboard | What needs a hand (see below), what is running, what ended since the last visit, the results and the run history ([[Runs]]) |
 | Profiler | Start the [[Profiler]] |
 | Results | [[Profiler results]] per set, filters, lists from what they show |
 | Set lists | [[Set lists]]: import, review and prune |
@@ -40,7 +41,29 @@ Keep the same one when you move to a new MAME: the old version's results can the
 | Machines | [[Machines]]: how your cabinet runs each set |
 | Publish | [[Publish]] gameData and credits.dat together |
 | Deploy | [[Deploy]]: copy what the cabinet needs into one directory |
-| Settings | The MAME directory and its support files ([[MAME versions]]), address, port, login, runs kept, rows per page, profiler jobs, Deploy |
+| Settings | The MAME directory and its support files ([[MAME versions]]), address, port, login, runs kept, rows per page, profiler jobs, the cabinet, Deploy, the setup pack |
+
+A button you press shows a spinner until the next page arrives, and its form's other buttons wait, so nothing is sent twice.
+
+## The Dashboard's To do
+
+One table lists what needs a hand: each kind with its count, a link to its sets and, where one action clears it, a button. Kinds with
+nothing to do are left out; an empty list says **Nothing needs you**.
+
+| Kind | Button |
+|---|---|
+| Needs a first-boot setup | On [Prepare](Seeding) |
+| Fewer players than the game offers | On [Prepare](Seeding) |
+| Seed newer than the result, or no result | **Profile them** |
+| Seeded, without Deployment files | **Start from Discovery** (see [[Machines]]) |
+| Verified, game state not searched | **Find game state** (see [[Profiler]]) |
+| MAME's cfg differs from Machines | On [[Machines]] |
+| Plugin test failed | On [[Plugin test]] |
+| Published files behind | **Publish now** (see [[Publish]]) |
+
+**Bring up to date** does the automatic part in one run: it profiles the sets whose seed is newer than their result, verifies them,
+searches their game state, publishes gameData and credits.dat to the saved paths, then runs the automatic plugin test on those sets. With
+no such sets it only publishes. It stops at the first step that fails.
 
 ## After a MAME update
 
@@ -55,6 +78,7 @@ asked for opens by itself. Settings and runs never wait for it. If the build fai
 - **Rows per page**: how many rows every long table shows per page, 500 by default.
 - **Profiler jobs**: MAME processes per profiler run, filled into the Profiler form and used by Profile now.
   Empty uses one per CPU core; lower it if big sets run out of memory (8 is safe on 32 GB).
+- **Cabinet**: the most players, the most coin slots and the coinage of your cabinet, for Machines and gameData (see [[Machines]]).
 - **Username / Password**: see Security
 - **Deploy directory**: where [[Deploy]] writes (absolute path).
 - **Resources**: one row per source directory with its type (snap, titles, marquees, movies...); several rows of one type are tried in
@@ -63,6 +87,23 @@ asked for opens by itself. Settings and runs never wait for it. If the build fai
 
 Every field and button explains itself on hover. A required field left empty gets a red border when you press the button, with the
 browser's own message; the border clears as you type.
+
+## Setup pack
+
+A setup pack is this cabinet's setup in one .tar.xz, to apply to other cabinets or keep as a backup: the cabinet settings, your
+`config/` lines (Machines, ignore, overrides, tuning, seeding guide, shapes), the lists and the seeds. Paths, login, Deploy resources,
+results and MAME's own files are not in it.
+
+In **Settings**, under Setup pack:
+
+- **Export** downloads it.
+- **Import** replaces this setup with the pack's. The current one is saved first as `pack_old.tar.xz` in the working directory: import
+  that file to go back. After an import, press **Bring up to date** on the Dashboard.
+
+From the command line:
+
+    php ~/LEDSpicer-Tools/ui/pack.php --work ~/ledspicer-work --export setup.tar.xz
+    php ~/LEDSpicer-Tools/ui/pack.php --work ~/ledspicer-work --import setup.tar.xz
 
 ## Security
 

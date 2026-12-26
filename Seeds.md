@@ -3,7 +3,7 @@ the CD, a clock to set. On a fresh NVRAM the [[Profiler]] meets that screen inst
 ends as `found:needs_setup` (or `no_reaction`).
 
 A **seed** is that game's NVRAM saved right after the setup, done once by hand. Every run of the set starts
-from a copy of it.
+from a copy of it. A seed also serves the clones on the same hardware that have none of their own (see [[Seeding]]).
 
 ## Making a seed by hand
 
